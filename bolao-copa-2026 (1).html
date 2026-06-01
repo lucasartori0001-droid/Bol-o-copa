@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolão Copa 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1a7a3c;--green2:#22a352;--green3:#e8f7ee;
+  --gold:#d4a017;--gold2:#ffc107;--gold3:#fff8e1;
+  --bg:#f0f4f0;--surface:#ffffff;--surface2:#f7faf7;
+  --text:#1a2e1a;--text2:#4a6650;--text3:#8aaa90;
+  --border:#d0e0d0;--red:#c0392b;--blue:#1565c0;
+  --shadow:0 2px 12px rgba(0,80,0,0.10);
+  --r:14px;--r2:10px;--r3:6px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
+h1,h2,h3,h4{font-family:'Syne',sans-serif;line-height:1.2}
+.page{display:none;min-height:100vh;padding-bottom:80px}
+.page.active{display:block}
+
+/* ── HEADER ── */
+.header{background:var(--green);color:#fff;padding:0 16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.header-inner{max-width:900px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.3px}
+.logo span{font-size:22px}
+.user-btn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.user-btn:hover{background:rgba(255,255,255,.28)}
+
+/* ── BOTTOM NAV ── */
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;z-index:100;box-shadow:0 -2px 10px rgba(0,0,0,.07)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 0;cursor:pointer;color:var(--text3);font-size:10px;font-weight:500;border:none;background:none;transition:color .2s}
+.nav-item.active{color:var(--green)}
+.nav-item svg{width:22px;height:22px}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);margin:12px 16px;overflow:hidden}
+.card-header{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.card-header h3{font-size:16px;font-weight:700;flex:1}
+.card-body{padding:16px 20px}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#0d4d20 0%,#1a7a3c 50%,#22a352 100%);color:#fff;padding:32px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-trophy{font-size:64px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+.hero h1{font-size:28px;font-weight:800;margin-bottom:6px;letter-spacing:-.5px}
+.hero p{opacity:.85;font-size:14px;margin-bottom:20px}
+.hero-flags{font-size:24px;letter-spacing:8px;margin-bottom:24px}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:25px;font-size:15px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .2s;white-space:nowrap}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:#0f5c2a}
+.btn-gold{background:var(--gold2);color:#5a3800}
+.btn-gold:hover{background:#ffb300}
+.btn-outline{background:transparent;color:var(--green);border:2px solid var(--green)}
+.btn-outline:hover{background:var(--green3)}
+.btn-danger{background:#fdecea;color:var(--red);border:1px solid #f5c6c3}
+.btn-sm{padding:7px 16px;font-size:13px;border-radius:20px}
+.btn-block{width:100%}
+.btn-white{background:#fff;color:var(--green);border:none}
+.btn-white:hover{background:#e8f7ee}
+
+/* ── RANKING ITEMS ── */
+.rank-item{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border)}
+.rank-item:last-child{border-bottom:none}
+.rank-pos{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.pos-1{background:#ffd700;color:#5a3800}
+.pos-2{background:#c0c0c0;color:#333}
+.pos-3{background:#cd7f32;color:#fff}
+.pos-other{background:var(--surface2);color:var(--text2);font-size:13px}
+.rank-avatar{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.rank-info{flex:1;min-width:0}
+.rank-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-sub{font-size:12px;color:var(--text2)}
+.rank-pts{text-align:right}
+.rank-pts-num{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--green)}
+.rank-pts-label{font-size:11px;color:var(--text3)}
+
+/* ── POTE ── */
+.pote-card{background:linear-gradient(135deg,#d4a017,#ffc107);border-radius:var(--r);margin:12px 16px;padding:20px;color:#3a2000;box-shadow:0 4px 20px rgba(212,160,23,.35)}
+.pote-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;opacity:.8;margin-bottom:4px}
+.pote-value{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1;margin-bottom:12px}
+.pote-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-top:1px solid rgba(0,0,0,.1);margin-top:8px}
+.premios{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 16px}
+.premio-card{border-radius:var(--r2);padding:14px;text-align:center}
+.premio-1{background:#fff8e1;border:2px solid #ffd700}
+.premio-2{background:#f5f5f5;border:2px solid #c0c0c0}
+.premio-3{background:#fdf6f0;border:2px solid #cd7f32}
+.premio-medal{font-size:28px;margin-bottom:4px}
+.premio-pct{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text)}
+.premio-val{font-size:11px;color:var(--text2);margin-top:2px;font-weight:600}
+
+/* ── JOGOS ── */
+.jogo-card{margin:10px 16px;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.jogo-header{background:var(--green3);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text2);font-weight:500}
+.jogo-body{padding:16px}
+.jogo-times{display:flex;align-items:center;gap:8px}
+.jogo-time{flex:1;text-align:center}
+.jogo-flag{font-size:36px;line-height:1;margin-bottom:4px}
+.jogo-nome{font-size:13px;font-weight:600}
+.jogo-vs{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text3);flex-shrink:0}
+.jogo-placar{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:30px;padding:6px 14px;margin-top:12px}
+.placar-input{width:40px;height:40px;text-align:center;font-size:20px;font-weight:800;font-family:'Syne',sans-serif;border:none;background:transparent;color:var(--text);outline:none}
+.placar-sep{font-size:18px;font-weight:800;color:var(--text3);font-family:'Syne',sans-serif}
+.jogo-status{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600}
+.status-aberto{background:#e8f7ee;color:#1a5c2e}
+.status-bloqueado{background:#fdecea;color:var(--red)}
+.status-encerrado{background:#f5f5f5;color:#666}
+.placar-real{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--green);letter-spacing:2px}
+.pts-badge{display:inline-flex;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:700;margin-left:8px}
+.pts-5{background:#e8f7ee;color:#1a5c2e}
+.pts-2{background:#e3f2fd;color:#1565c0}
+.pts-0{background:#fdecea;color:var(--red)}
+
+/* ── FILTROS ── */
+.filtros{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtro-btn{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:'Inter',sans-serif}
+.filtro-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* ── FORMS ── */
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--r2);font-size:15px;font-family:'Inter',sans-serif;color:var(--text);background:var(--surface);outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--green)}
+.form-input:disabled{background:var(--surface2);color:var(--text3)}
+
+/* ── ADMIN ── */
+.admin-item{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border)}
+.admin-item:last-child{border-bottom:none}
+.admin-avatar{width:38px;height:38px;border-radius:50%;background:var(--green3);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.admin-info{flex:1;min-width:0}
+.admin-name{font-weight:600;font-size:14px}
+.admin-email{font-size:12px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-actions{display:flex;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:600}
+.badge-pendente{background:#fff8e1;color:#8a5900}
+.badge-aprovado{background:#e8f7ee;color:#1a5c2e}
+.badge-rejeitado{background:#fdecea;color:var(--red)}
+
+/* ── PIX ── */
+.pix-box{background:var(--surface2);border:1.5px dashed var(--green);border-radius:var(--r);padding:20px;text-align:center;margin:16px 0}
+.pix-qr{width:140px;height:140px;margin:0 auto 12px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text3);border:1px solid var(--border)}
+.qr-fake{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:8px}
+.qr-cell{aspect-ratio:1;border-radius:1px}
+
+/* ── LOGIN ── */
+.login-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#0d4d20 0%,#1a7a3c 60%,#22a352 100%)}
+.login-card{background:#fff;border-radius:20px;padding:32px 28px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.login-logo{text-align:center;margin-bottom:24px}
+.login-logo .trophy{font-size:56px;line-height:1}
+.login-logo h1{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-top:8px;color:var(--text)}
+.login-logo p{font-size:13px;color:var(--text2);margin-top:4px}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px;background:#fff;border:1.5px solid var(--border);border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;color:var(--text);font-family:'Inter',sans-serif;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.google-btn:hover{border-color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.google-icon{width:22px;height:22px}
+.container{max-width:900px;margin:0 auto;padding:0}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:20px 20px 0 0;padding:24px 20px 32px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px}
+
+/* ── SEÇÃO TÍTULOS ── */
+.section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);padding:16px 20px 6px}
+
+/* ── CONFETTI ── */
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:300;overflow:hidden}
+.confetti-piece{position:absolute;top:-10px;width:10px;height:10px;border-radius:50%;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* ── PROGRESS BAR ── */
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:4px}
+.progress-fill{height:100%;border-radius:3px;background:var(--green);transition:width .5s ease}
+
+/* ── TABS ── */
+.tabs{display:flex;border-bottom:1.5px solid var(--border);padding:0 16px;gap:0;overflow-x:auto}
+.tab{padding:12px 16px;font-size:14px;font-weight:500;color:var(--text2);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;background:none;border-left:none;border-right:none;border-top:none;margin-bottom:-1.5px}
+.tab.active{color:var(--green);border-bottom-color:var(--green)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1a2e1a;color:#fff;padding:10px 20px;border-radius:24px;font-size:14px;font-weight:500;z-index:400;opacity:0;transition:opacity .3s;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25);pointer-events:none}
+.toast.show{opacity:1}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:48px 24px}
+.empty-icon{font-size:48px;margin-bottom:12px}
+.empty h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.empty p{font-size:14px;color:var(--text2);line-height:1.6}
+
+/* ── STATS GRID ── */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 16px;margin-top:12px}
+.stat-card{background:var(--surface);border-radius:var(--r2);padding:14px;border:1px solid var(--border)}
+.stat-value{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--green)}
+.stat-label{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* ── OUTROS PALPITES ── */
+.outros-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.outros-row:last-child{border-bottom:none}
+.outros-nome{flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.outros-placar{font-family:'Syne',sans-serif;font-weight:700;color:var(--green);font-size:14px;flex-shrink:0}
+
+@media(min-width:600px){
+  .premios{grid-template-columns:repeat(3,1fr)}
+  .stats-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="trophy">🏆</div>
+      <h1>Bolão Copa 2026</h1>
+      <p>EUA · Canadá · México</p>
+    </div>
+    <div style="margin-bottom:20px">
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:22px;margin-bottom:16px">
+        🇧🇷🇦🇷🇫🇷🇩🇪🇪🇸🇵🇹🇮🇹🏴󠁧󠁢󠁥󠁮󠁧󠁿
+      </div>
+      <div style="background:var(--green3);border-radius:10px;padding:12px 14px;font-size:13px;color:#1a5c2e;text-align:center">
+        ⚽ 48 seleções &nbsp;·&nbsp; 102 jogos &nbsp;·&nbsp; R$50 inscrição
+      </div>
+    </div>
+    <button class="google-btn" onclick="handleGoogleLogin()">
+      <svg class="google-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Entrar com Google
+    </button>
+    <div id="loginDemoInfo" style="margin-top:16px;padding:12px;background:#f8f9fa;border-radius:10px;font-size:12px;color:var(--text2);text-align:center;line-height:1.6">
+      <strong>Demonstração:</strong> clique em "Entrar com Google" para simular o login. Em produção, conecte ao Google OAuth real.
+    </div>
+  </div>
+</div>
+
+<!-- APP PRINCIPAL -->
+<div id="app" style="display:none">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="logo"><span>🏆</span> Bolão Copa 2026</div>
+      <button class="user-btn" onclick="showUserMenu()">
+        <span id="userAvatar">👤</span>
+        <span id="userName" style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Usuário</span>
+        <span style="font-size:10px;opacity:.7">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGES -->
+  <div id="pageInicio" class="page active"><div id="inicioContent"></div></div>
+  <div id="pageJogos" class="page"><div id="jogosContent"></div></div>
+  <div id="pagePalpites" class="page"><div id="palpitesContent"></div></div>
+  <div id="pageAdmin" class="page"><div id="adminContent"></div></div>
+  <div id="pageCadastro" class="page"><div id="cadastroContent"></div></div>
+  <div id="pagePagamento" class="page"><div id="pagamentoContent"></div></div>
+  <div id="pagePendente" class="page"><div id="pendenteContent"></div></div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav" id="mainNav">
+    <button class="nav-item active" onclick="showPage('inicio')" id="nav-inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Início
+    </button>
+    <button class="nav-item" onclick="showPage('jogos')" id="nav-jogos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/><path d="M2 12h20"/></svg>
+      Jogos
+    </button>
+    <button class="nav-item" onclick="showPage('palpites')" id="nav-palpites">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Palpites
+    </button>
+    <button class="nav-item" onclick="showPage('admin')" id="nav-admin" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Admin
+    </button>
+  </nav>
+</div>
+
+<!-- MODAIS -->
+<div class="modal-overlay" id="userModal" onclick="closeModal('userModal')">
+  <div class="modal" onclick="event.stopPropagation()" style="max-width:400px">
+    <div class="modal-handle"></div>
+    <div id="userModalContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="outrosPalpitesModal" onclick="closeModal('outrosPalpitesModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div id="outrosPalpitesContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="lancarResultadoModal" onclick="closeModal('lancarResultadoModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div id="lancarResultadoContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  DADOS INICIAIS
+// ═══════════════════════════════════════════════════
+
+const CONFIG = {
+  inscricao: 50,
+  adminEmail: 'admin@bolao.com',
+  pixChave: '11999999999',
+  pixNome: 'João Organizador',
+  premios: [50, 30, 20]
+}
+
+function gerarJogos() {
+  const J = (id,num,fase,t1,t2,data,hora) => ({id,num,fase,time1:t1,time2:t2,data,hora,resultado:null,status:'agendado'})
+  return [
+    // ── RODADA 1 ──────────────────────────
+    // qui 11/jun
+    J('GA1',1,'Grupo A','🇲🇽 México','🇿🇦 África do Sul','11/06/2026','—'),
+    J('GA2',2,'Grupo A','🇰🇷 Coreia do Sul','🇨🇿 Rep. Checa','11/06/2026','16:00'),
+    // sex 12/jun
+    J('GB1',3,'Grupo B','🇨🇦 Canadá','🇧🇦 Bósnia e Herz.','12/06/2026','16:00'),
+    J('GD1',4,'Grupo D','🇺🇸 Estados Unidos','🇵🇾 Paraguai','12/06/2026','22:00'),
+    // sáb 13/jun
+    J('GB2',5,'Grupo B','🇶🇦 Catar','🇨🇭 Suíça','13/06/2026','16:00'),
+    J('GC1',6,'Grupo C','🇧🇷 Brasil','🇲🇦 Marrocos','13/06/2026','19:00'),
+    J('GC2',7,'Grupo C','🇭🇹 Haiti','🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escócia','13/06/2026','22:00'),
+    // dom 14/jun
+    J('GD2',8,'Grupo D','🇦🇺 Austrália','🇹🇷 Turquia','14/06/2026','01:00'),
+    J('GE1',9,'Grupo E','🇩🇪 Alemanha','🇨🇼 Curaçao','14/06/2026','14:00'),
+    J('GF1',10,'Grupo F','🇳🇱 Holanda','🇯🇵 Japão','14/06/2026','17:00'),
+    J('GE2',11,'Grupo E','🇨🇮 Costa do Marfim','🇪🇨 Equador','14/06/2026','20:00'),
+    J('GF2',12,'Grupo F','🇸🇪 Suécia','🇹🇳 Tunísia','14/06/2026','23:00'),
+    // seg 15/jun
+    J('GH1',13,'Grupo H','🇪🇸 Espanha','🇨🇻 Cabo Verde','15/06/2026','13:00'),
+    J('GG1',14,'Grupo G','🇧🇪 Bélgica','🇪🇬 Egito','15/06/2026','16:00'),
+    J('GH2',15,'Grupo H','🇸🇦 Arábia Saudita','🇺🇾 Uruguai','15/06/2026','19:00'),
+    J('GG2',16,'Grupo G','🇮🇷 Irã','🇳🇿 Nova Zelândia','15/06/2026','22:00'),
+    // ter 16/jun
+    J('GI1',17,'Grupo I','🇫🇷 França','🇸🇳 Senegal','16/06/2026','16:00'),
+    J('GI2',18,'Grupo I','🇮🇶 Iraque','🇳🇴 Noruega','16/06/2026','19:00'),
+    J('GJ1',19,'Grupo J','🇦🇷 Argentina','🇩🇿 Argélia','16/06/2026','22:00'),
+    // qua 17/jun
+    J('GJ2',20,'Grupo J','🇦🇹 Áustria','🇯🇴 Jordânia','17/06/2026','01:00'),
+    J('GK1',21,'Grupo K','🇵🇹 Portugal','🇨🇩 Rep. D. Congo','17/06/2026','14:00'),
+    J('GL1',22,'Grupo L','🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra','🇭🇷 Croácia','17/06/2026','17:00'),
+    J('GL2',23,'Grupo L','🇬🇭 Gana','🇵🇦 Panamá','17/06/2026','20:00'),
+    J('GK2',24,'Grupo K','🇺🇿 Uzbequistão','🇨🇴 Colômbia','17/06/2026','23:00'),
+    // ── RODADA 2 ──────────────────────────
+    // qui 18/jun
+    J('GA3',25,'Grupo A','🇨🇿 Rep. Checa','🇿🇦 África do Sul','18/06/2026','13:00'),
+    J('GB3',26,'Grupo B','🇨🇭 Suíça','🇧🇦 Bósnia e Herz.','18/06/2026','16:00'),
+    J('GB4',27,'Grupo B','🇨🇦 Canadá','🇶🇦 Catar','18/06/2026','19:00'),
+    J('GA4',28,'Grupo A','🇲🇽 México','🇰🇷 Coreia do Sul','18/06/2026','22:00'),
+    // sex 19/jun
+    J('GD3',29,'Grupo D','🇺🇸 Estados Unidos','🇦🇺 Austrália','19/06/2026','16:00'),
+    J('GC3',30,'Grupo C','🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escócia','🇲🇦 Marrocos','19/06/2026','19:00'),
+    J('GC4',31,'Grupo C','🇧🇷 Brasil','🇭🇹 Haiti','19/06/2026','21:30'),
+    // sáb 20/jun
+    J('GD4',32,'Grupo D','🇹🇷 Turquia','🇵🇾 Paraguai','20/06/2026','00:00'),
+    J('GF3',33,'Grupo F','🇳🇱 Holanda','🇸🇪 Suécia','20/06/2026','14:00'),
+    J('GE3',34,'Grupo E','🇩🇪 Alemanha','🇨🇮 Costa do Marfim','20/06/2026','17:00'),
+    J('GE4',35,'Grupo E','🇪🇨 Equador','🇨🇼 Curaçao','20/06/2026','21:00'),
+    // dom 21/jun
+    J('GF4',36,'Grupo F','🇹🇳 Tunísia','🇯🇵 Japão','21/06/2026','01:00'),
+    J('GH3',37,'Grupo H','🇪🇸 Espanha','🇸🇦 Arábia Saudita','21/06/2026','13:00'),
+    J('GG3',38,'Grupo G','🇧🇪 Bélgica','🇮🇷 Irã','21/06/2026','16:00'),
+    J('GH4',39,'Grupo H','🇺🇾 Uruguai','🇨🇻 Cabo Verde','21/06/2026','19:00'),
+    J('GG4',40,'Grupo G','🇳🇿 Nova Zelândia','🇪🇬 Egito','21/06/2026','22:00'),
+    // seg 22/jun
+    J('GJ3',41,'Grupo J','🇦🇷 Argentina','🇦🇹 Áustria','22/06/2026','14:00'),
+    J('GI3',42,'Grupo I','🇫🇷 França','🇮🇶 Iraque','22/06/2026','18:00'),
+    J('GI4',43,'Grupo I','🇳🇴 Noruega','🇸🇳 Senegal','22/06/2026','21:00'),
+    // ter 23/jun
+    J('GJ4',44,'Grupo J','🇯🇴 Jordânia','🇩🇿 Argélia','23/06/2026','00:00'),
+    J('GK3',45,'Grupo K','🇵🇹 Portugal','🇺🇿 Uzbequistão','23/06/2026','14:00'),
+    J('GL3',46,'Grupo L','🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra','🇬🇭 Gana','23/06/2026','17:00'),
+    J('GL4',47,'Grupo L','🇵🇦 Panamá','🇭🇷 Croácia','23/06/2026','20:00'),
+    J('GK4',48,'Grupo K','🇨🇴 Colômbia','🇨🇩 Rep. D. Congo','23/06/2026','23:00'),
+    // ── RODADA 3 (simultâneos) ─────────────
+    // qua 24/jun
+    J('GB5',49,'Grupo B','🇨🇭 Suíça','🇨🇦 Canadá','24/06/2026','16:00'),
+    J('GB6',50,'Grupo B','🇧🇦 Bósnia e Herz.','🇶🇦 Catar','24/06/2026','16:00'),
+    J('GC5',51,'Grupo C','🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escócia','🇧🇷 Brasil','24/06/2026','19:00'),
+    J('GC6',52,'Grupo C','🇲🇦 Marrocos','🇭🇹 Haiti','24/06/2026','19:00'),
+    J('GA5',53,'Grupo A','🇨🇿 Rep. Checa','🇲🇽 México','24/06/2026','22:00'),
+    J('GA6',54,'Grupo A','🇿🇦 África do Sul','🇰🇷 Coreia do Sul','24/06/2026','22:00'),
+    // qui 25/jun
+    J('GE5',55,'Grupo E','🇨🇼 Curaçao','🇨🇮 Costa do Marfim','25/06/2026','17:00'),
+    J('GE6',56,'Grupo E','🇪🇨 Equador','🇩🇪 Alemanha','25/06/2026','17:00'),
+    J('GF5',57,'Grupo F','🇯🇵 Japão','🇸🇪 Suécia','25/06/2026','20:00'),
+    J('GF6',58,'Grupo F','🇹🇳 Tunísia','🇳🇱 Holanda','25/06/2026','20:00'),
+    J('GD5',59,'Grupo D','🇹🇷 Turquia','🇺🇸 Estados Unidos','25/06/2026','23:00'),
+    J('GD6',60,'Grupo D','🇵🇾 Paraguai','🇦🇺 Austrália','25/06/2026','23:00'),
+    // sex 26/jun
+    J('GI5',61,'Grupo I','🇳🇴 Noruega','🇫🇷 França','26/06/2026','16:00'),
+    J('GI6',62,'Grupo I','🇸🇳 Senegal','🇮🇶 Iraque','26/06/2026','16:00'),
+    J('GH5',63,'Grupo H','🇺🇾 Uruguai','🇪🇸 Espanha','26/06/2026','21:00'),
+    J('GH6',64,'Grupo H','🇨🇻 Cabo Verde','🇸🇦 Arábia Saudita','26/06/2026','21:00'),
+    // sáb 27/jun
+    J('GG5',65,'Grupo G','🇪🇬 Egito','🇮🇷 Irã','27/06/2026','00:00'),
+    J('GG6',66,'Grupo G','🇳🇿 Nova Zelândia','🇧🇪 Bélgica','27/06/2026','00:00'),
+    J('GL5',67,'Grupo L','🇵🇦 Panamá','🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra','27/06/2026','18:00'),
+    J('GL6',68,'Grupo L','🇭🇷 Croácia','🇬🇭 Gana','27/06/2026','18:00'),
+    J('GK5',69,'Grupo K','🇨🇩 Rep. D. Congo','🇺🇿 Uzbequistão','27/06/2026','20:30'),
+    J('GK6',70,'Grupo K','🇨🇴 Colômbia','🇵🇹 Portugal','27/06/2026','20:30'),
+    J('GJ5',71,'Grupo J','🇯🇴 Jordânia','🇦🇷 Argentina','27/06/2026','23:00'),
+    J('GJ6',72,'Grupo J','🇩🇿 Argélia','🇦🇹 Áustria','27/06/2026','23:00'),
+    // ── RODADA DE 32 ──────────────────────
+    J('R32_1',73,'Rodada de 32','2º Grupo A','2º Grupo B','28/06/2026','16:00'),
+    J('R32_2',74,'Rodada de 32','1º Grupo C','2º Grupo F','29/06/2026','14:00'),
+    J('R32_3',75,'Rodada de 32','1º Grupo E','3º A/B/C/D/F','29/06/2026','17:30'),
+    J('R32_4',76,'Rodada de 32','1º Grupo F','2º Grupo C','29/06/2026','22:00'),
+    J('R32_5',77,'Rodada de 32','2º Grupo E','2º Grupo I','30/06/2026','14:00'),
+    J('R32_6',78,'Rodada de 32','1º Grupo I','3º C/D/F/G/H','30/06/2026','18:00'),
+    J('R32_7',79,'Rodada de 32','1º Grupo A','3º C/E/F/H/I','30/06/2026','22:00'),
+    J('R32_8',80,'Rodada de 32','1º Grupo L','3º E/H/I/J/K','01/07/2026','13:00'),
+    J('R32_9',81,'Rodada de 32','1º Grupo G','3º A/E/H/I/J','01/07/2026','17:00'),
+    J('R32_10',82,'Rodada de 32','1º Grupo D','3º B/E/F/I/J','01/07/2026','21:00'),
+    J('R32_11',83,'Rodada de 32','1º Grupo H','2º Grupo J','02/07/2026','16:00'),
+    J('R32_12',84,'Rodada de 32','2º Grupo K','2º Grupo L','02/07/2026','20:00'),
+    J('R32_13',85,'Rodada de 32','1º Grupo B','3º E/F/G/I/J','03/07/2026','00:00'),
+    J('R32_14',86,'Rodada de 32','2º Grupo D','2º Grupo G','03/07/2026','15:00'),
+    J('R32_15',87,'Rodada de 32','1º Grupo J','2º Grupo H','03/07/2026','19:00'),
+    J('R32_16',88,'Rodada de 32','1º Grupo K','3º D/E/I/J/L','03/07/2026','22:30'),
+    // ── RODADA DE 16 ──────────────────────
+    J('R16_1',89,'Rodada de 16','Venc. Jogo 73','Venc. Jogo 75','04/07/2026','14:00'),
+    J('R16_2',90,'Rodada de 16','Venc. Jogo 74','Venc. Jogo 77','04/07/2026','18:00'),
+    J('R16_3',91,'Rodada de 16','Venc. Jogo 76','Venc. Jogo 78','05/07/2026','17:00'),
+    J('R16_4',92,'Rodada de 16','Venc. Jogo 79','Venc. Jogo 80','05/07/2026','21:00'),
+    J('R16_5',93,'Rodada de 16','Venc. Jogo 83','Venc. Jogo 84','06/07/2026','16:00'),
+    J('R16_6',94,'Rodada de 16','Venc. Jogo 81','Venc. Jogo 82','06/07/2026','21:00'),
+    J('R16_7',95,'Rodada de 16','Venc. Jogo 86','Venc. Jogo 88','07/07/2026','13:00'),
+    J('R16_8',96,'Rodada de 16','Venc. Jogo 85','Venc. Jogo 87','07/07/2026','17:00'),
+    // ── QUARTAS DE FINAL ──────────────────
+    J('QF1',97,'Quartas de Final','Venc. Jogo 89','Venc. Jogo 90','09/07/2026','17:00'),
+    J('QF2',98,'Quartas de Final','Venc. Jogo 93','Venc. Jogo 94','10/07/2026','16:00'),
+    J('QF3',99,'Quartas de Final','Venc. Jogo 91','Venc. Jogo 92','11/07/2026','18:00'),
+    J('QF4',100,'Quartas de Final','Venc. Jogo 95','Venc. Jogo 96','11/07/2026','22:00'),
+    // ── SEMIFINAIS ────────────────────────
+    J('SF1',101,'Semifinais','Venc. Jogo 97','Venc. Jogo 98','14/07/2026','16:00'),
+    J('SF2',102,'Semifinais','Venc. Jogo 99','Venc. Jogo 100','15/07/2026','16:00'),
+    // ── 3º LUGAR E FINAL ─────────────────
+    J('3LUG',103,'3º Lugar','Perd. Jogo 101','Perd. Jogo 102','18/07/2026','18:00'),
+    J('FINAL',104,'Final','Venc. Jogo 101','Venc. Jogo 102','19/07/2026','16:00'),
+  ]
+}
+
+
+
+// ═══════════════════════════════════════════════════
+//  CONFIGURAÇÃO — TROQUE PELO SEU APPS SCRIPT URL
+// ═══════════════════════════════════════════════════
+
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyDdR6QwvYRcdiFss4S9p4dtNxIUy62d7Ecqap5993eeSQ3Yq6WVXj-t7llsvDTN-Yh7w/exec'
+// Exemplo: 'https://script.google.com/macros/s/AKfycbx.../exec'
+
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+
+let STATE = {
+  currentUser: null,
+  usuarios: [],
+  jogos: [],
+  palpites: {},
+  resultados: {},
+  filtroFase: 'Todos',
+  filtroStatus: 'Todos',
+  _ranking: null,
+  _pote: 0,
+  _pendentes: 0
+}
+
+// ─── API helpers ─────────────────────────────────────
+async function apiGet(params) {
+  const url = new URL(APPS_SCRIPT_URL)
+  Object.entries(params).forEach(([k,v]) => url.searchParams.set(k, v))
+  const res = await fetch(url.toString())
+  return res.json()
+}
+
+async function apiPost(dados) {
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify(dados)
+  })
+  return res.json()
+}
+
+// ─── Carrega dados do servidor ────────────────────────
+async function carregar() {
+  STATE.jogos = gerarJogos()
+  if (APPS_SCRIPT_URL === 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+    // modo demo — dados de exemplo
+    STATE.usuarios = [
+      {id:'admin',nome:'Admin',email:'admin@bolao.com',status:'aprovado',isAdmin:true,cadastro:'01/01/2026'},
+      {id:'u2',nome:'Maria Silva',email:'maria@email.com',cidade:'Rio de Janeiro',status:'aprovado',isAdmin:false,cadastro:'02/01/2026'},
+      {id:'u3',nome:'Pedro Santos',email:'pedro@email.com',cidade:'Belo Horizonte',status:'aprovado',isAdmin:false,cadastro:'03/01/2026'},
+      {id:'u4',nome:'Ana Costa',email:'ana@email.com',cidade:'Curitiba',status:'pendente',isAdmin:false,cadastro:'04/01/2026'}
+    ]
+    STATE.palpites = {
+      'u2':{'GA1':{s1:2,s2:0},'GC1':{s1:3,s2:1},'GI1':{s1:2,s2:1}},
+      'u3':{'GA1':{s1:1,s2:1},'GC1':{s1:2,s2:0},'GI1':{s1:1,s2:1}}
+    }
+    STATE._ranking = [
+      {id:'u2',nome:'Maria Silva',cidade:'Rio de Janeiro',pontos:7,acertos:2},
+      {id:'u3',nome:'Pedro Santos',cidade:'Belo Horizonte',pontos:5,acertos:1}
+    ]
+    STATE._pote = 150
+    return
+  }
+  try {
+    const r = await apiGet({ acao: 'getRanking' })
+    if (r.ranking) {
+      STATE.usuarios = r.todos || []
+      STATE._ranking  = r.ranking
+      STATE._pote     = r.pote || 0
+      STATE._pendentes = r.pendentes || 0
+    }
+    const res = await apiGet({ acao: 'getResultados' })
+    if (res.resultados) {
+      STATE.resultados = res.resultados
+      Object.entries(res.resultados).forEach(([id, resultado]) => {
+        const j = STATE.jogos.find(x => x.id === id)
+        if (j) { j.resultado = resultado; j.status = 'encerrado' }
+      })
+    }
+  } catch(e) { console.warn('Erro ao carregar dados:', e) }
+}
+
+async function carregarPalpites() {
+  if (!STATE.currentUser || APPS_SCRIPT_URL === 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') return
+  try {
+    const r = await apiGet({ acao: 'getPalpites', email: STATE.currentUser.email })
+    if (r.palpites) STATE.palpites = r.palpites
+  } catch(e) {}
+}
+
+// ─── Pontuação ────────────────────────────────────────
+function calcPontos(p, r) {
+  if (!p || !r) return null
+  if (p.s1===r.s1 && p.s2===r.s2) return 5
+  const pw = Math.sign(p.s1-p.s2), rw = Math.sign(r.s1-r.s2)
+  if (pw===rw) return 2
+  return 0
+}
+
+function calcRanking() {
+  if (STATE._ranking) return STATE._ranking.map(r => ({...r, pontos:r.pontos||0, acertos:r.acertos||0}))
+  // fallback local (modo demo)
+  const aprovados = STATE.usuarios.filter(u=>u.status==='aprovado' && !u.isAdmin)
+  return aprovados.map(u => {
+    let pts=0, acertos=0
+    STATE.jogos.filter(j=>j.resultado).forEach(j=>{
+      const p = STATE.palpites[u.id]?.[j.id]
+      const pts2 = calcPontos(p, j.resultado)
+      if (pts2!==null){pts+=pts2; if(pts2>0)acertos++}
+    })
+    return {...u, pontos:pts, acertos}
+  }).sort((a,b)=>b.pontos-a.pontos || b.acertos-a.acertos)
+}
+
+// ═══════════════════════════════════════════════════
+//  NAVEGAÇÃO
+// ═══════════════════════════════════════════════════
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'))
+  document.getElementById('page'+cap(page)).classList.add('active')
+  const nav = document.getElementById('nav-'+page)
+  if(nav) nav.classList.add('active')
+  renderPage(page)
+}
+
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+function renderPage(page) {
+  if(page==='inicio') renderInicio()
+  if(page==='jogos') renderJogos()
+  if(page==='palpites') renderPalpites()
+  if(page==='admin') renderAdmin()
+}
+
+// ═══════════════════════════════════════════════════
+//  PÁGINA INÍCIO
+// ═══════════════════════════════════════════════════
+
+function renderInicio() {
+  const ranking = calcRanking()
+  const aprovados = STATE.usuarios.filter(u=>u.status==='aprovado' && !u.isAdmin)
+  const pote = STATE._pote || (aprovados.length * CONFIG.inscricao)
+  const p1 = Math.floor(pote*CONFIG.premios[0]/100)
+  const p2 = Math.floor(pote*CONFIG.premios[1]/100)
+  const p3 = Math.floor(pote*CONFIG.premios[2]/100)
+  const totalJogos = STATE.jogos.length
+  const encerrados = STATE.jogos.filter(j=>j.resultado).length
+
+  document.getElementById('inicioContent').innerHTML = `
+  <div class="hero">
+    <div class="hero-trophy">🏆</div>
+    <h1>Copa do Mundo 2026</h1>
+    <p>EUA &nbsp;·&nbsp; Canadá &nbsp;·&nbsp; México</p>
+    <div class="hero-flags">🇧🇷🇦🇷🇫🇷🇩🇪🇪🇸</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto">
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center">
+        <div style="font-family:Syne;font-size:22px;font-weight:800">${aprovados.length}</div>
+        <div style="font-size:11px;opacity:.8">participantes</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center">
+        <div style="font-family:Syne;font-size:22px;font-weight:800">${encerrados}</div>
+        <div style="font-size:11px;opacity:.8">jogos finais</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center">
+        <div style="font-family:Syne;font-size:22px;font-weight:800">${totalJogos}</div>
+        <div style="font-size:11px;opacity:.8">total jogos</div>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div style="background:rgba(255,255,255,.1);border-radius:6px;height:6px;max-width:300px;margin:0 auto">
+        <div style="background:#ffc107;height:6px;border-radius:6px;width:${totalJogos>0?Math.round(encerrados/totalJogos*100):0}%;transition:width .5s"></div>
+      </div>
+      <div style="font-size:11px;opacity:.7;margin-top:4px">${totalJogos>0?Math.round(encerrados/totalJogos*100):0}% da Copa concluída</div>
+    </div>
+  </div>
+
+  <!-- POTE -->
+  <div class="pote-card">
+    <div class="pote-title">💰 Pote do bolão</div>
+    <div class="pote-value">R$&nbsp;${pote.toLocaleString('pt-BR')}</div>
+    <div style="font-size:13px;opacity:.7">${aprovados.length} participantes × R$${CONFIG.inscricao}</div>
+    <div class="pote-row"><span>1º lugar (${CONFIG.premios[0]}%)</span><strong>R$${p1.toLocaleString('pt-BR')}</strong></div>
+    <div class="pote-row"><span>2º lugar (${CONFIG.premios[1]}%)</span><strong>R$${p2.toLocaleString('pt-BR')}</strong></div>
+    <div class="pote-row"><span>3º lugar (${CONFIG.premios[2]}%)</span><strong>R$${p3.toLocaleString('pt-BR')}</strong></div>
+  </div>
+
+  <!-- RANKING -->
+  <div class="card" style="margin-top:12px">
+    <div class="card-header">
+      <span style="font-size:20px">🏅</span>
+      <h3>Ranking</h3>
+      <span style="font-size:13px;color:var(--text3)">${ranking.length} participantes</span>
+    </div>
+    ${ranking.length===0?`<div class="empty"><div class="empty-icon">⏳</div><h3>Aguardando palpites</h3><p>O ranking aparecerá após o início dos jogos</p></div>`:''}
+    ${ranking.map((u,i)=>{
+      const isMe = STATE.currentUser && u.id===STATE.currentUser.id
+      const posClass = i===0?'pos-1':i===1?'pos-2':i===2?'pos-3':'pos-other'
+      return `<div class="rank-item" style="${isMe?'background:#e8f7ee;':''}" onclick="verPalpitesUsuario('${u.id}')">
+        <div class="rank-pos ${posClass}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+        <div class="rank-avatar" style="background:${avatarCor(u.nome)}">${iniciais(u.nome)}</div>
+        <div class="rank-info">
+          <div class="rank-name">${u.nome}${isMe?' <span style="font-size:11px;color:var(--green);font-weight:600">(você)</span>':''}</div>
+          <div class="rank-sub">${u.cidade} &nbsp;·&nbsp; ${u.acertos} acerto${u.acertos!==1?'s':''}</div>
+          <div class="progress-bar" style="width:${Math.min(Math.max(u.pontos,0),100)}%">
+            <div class="progress-fill" style="width:${ranking[0]?.pontos>0?Math.round(u.pontos/ranking[0].pontos*100):0}%"></div>
+          </div>
+        </div>
+        <div class="rank-pts">
+          <div class="rank-pts-num">${u.pontos}</div>
+          <div class="rank-pts-label">pontos</div>
+        </div>
+      </div>`
+    }).join('')}
+  </div>`
+}
+
+// ═══════════════════════════════════════════════════
+//  PÁGINA JOGOS
+// ═══════════════════════════════════════════════════
+
+function renderJogos() {
+  const fases = ['Todos',...new Set(STATE.jogos.map(j=>j.fase))]
+  const statusList = ['Todos','Agendado','Encerrado']
+
+  let jogos = STATE.jogos
+  if(STATE.filtroFase!=='Todos') jogos = jogos.filter(j=>j.fase===STATE.filtroFase)
+  if(STATE.filtroStatus==='Encerrado') jogos = jogos.filter(j=>j.resultado)
+  if(STATE.filtroStatus==='Agendado') jogos = jogos.filter(j=>!j.resultado)
+
+  document.getElementById('jogosContent').innerHTML = `
+  <div style="padding:16px 16px 4px"><h2 style="font-size:20px;font-weight:800">Jogos da Copa</h2></div>
+  <div class="filtros">
+    ${fases.map(f=>`<button class="filtro-btn${STATE.filtroFase===f?' active':''}" onclick="setFiltroFase('${f}')">${f}</button>`).join('')}
+  </div>
+  <div class="filtros" style="padding-top:4px">
+    ${statusList.map(s=>`<button class="filtro-btn${STATE.filtroStatus===s?' active':''}" onclick="setFiltroStatus('${s}')">${s}</button>`).join('')}
+  </div>
+  <div style="padding:4px 0">
+    ${jogos.map(j=>renderJogoCard(j)).join('')}
+  </div>`
+}
+
+function renderJogoCard(j) {
+  const meuPalpite = STATE.currentUser ? STATE.palpites[STATE.currentUser.id]?.[j.id] : null
+  const pts = j.resultado && meuPalpite ? calcPontos(meuPalpite, j.resultado) : null
+  const isAdmin = STATE.currentUser?.isAdmin
+  const t1nome = j.time1.replace(/^[^\s]+\s/,'')
+  const t2nome = j.time2.replace(/^[^\s]+\s/,'')
+  const t1flag = j.time1.split(' ')[0]
+  const t2flag = j.time2.split(' ')[0]
+  const palpOutros = contarPalpites(j.id)
+
+  return `<div class="jogo-card">
+    <div class="jogo-header">
+      <span>${j.fase}</span>
+      <span>${j.data} · ${j.hora} · ${j.cidade}</span>
+      ${j.resultado?`<span class="jogo-status status-encerrado">✅ Encerrado</span>`:`<span class="jogo-status status-aberto">🟢 Agendado</span>`}
+    </div>
+    <div class="jogo-body">
+      <div class="jogo-times">
+        <div class="jogo-time">
+          <div class="jogo-flag">${t1flag}</div>
+          <div class="jogo-nome">${t1nome}</div>
+        </div>
+        <div style="text-align:center;flex-shrink:0">
+          ${j.resultado
+            ?`<div class="placar-real">${j.resultado.s1} <span style="color:var(--text3)">×</span> ${j.resultado.s2}</div>
+               ${pts!==null?`<span class="pts-badge ${pts===5?'pts-5':pts===2?'pts-2':'pts-0'}">${pts===5?'⭐ +5pts':pts===2?'✅ +2pts':'❌ 0pts'}</span>`:''}`
+            :`<div class="jogo-vs">VS</div>`}
+        </div>
+        <div class="jogo-time">
+          <div class="jogo-flag">${t2flag}</div>
+          <div class="jogo-nome">${t2nome}</div>
+        </div>
+      </div>
+
+      ${meuPalpite&&!j.resultado?`<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:8px 16px;background:var(--green3);border-radius:8px;font-size:13px">
+        <span style="color:var(--text2)">Seu palpite:</span>
+        <strong style="font-family:Syne;font-size:16px;color:var(--green)">${meuPalpite.s1} × ${meuPalpite.s2}</strong>
+        <span style="font-size:12px;color:var(--text3);margin-left:4px">🔓 editável</span>
+      </div>`:''}
+
+      ${j.resultado&&meuPalpite?`<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:8px 16px;background:var(--surface2);border-radius:8px;font-size:13px">
+        <span style="color:var(--text2)">Seu palpite:</span>
+        <strong style="font-family:Syne;font-size:16px;color:var(--text)">${meuPalpite.s1} × ${meuPalpite.s2}</strong>
+      </div>`:''}
+
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        ${palpOutros>0?`<button class="btn btn-outline btn-sm" onclick="verOutrosPalpites('${j.id}')">👁 ${palpOutros} palpites</button>`:''}
+        ${isAdmin&&!j.resultado?`<button class="btn btn-sm" style="background:#e3f2fd;color:#1565c0" onclick="abrirLancarResultado('${j.id}')">⚽ Lançar resultado</button>`:''}
+        ${isAdmin&&j.resultado?`<button class="btn btn-sm btn-danger" onclick="removerResultado('${j.id}')">✏️ Editar resultado</button>`:''}
+      </div>
+    </div>
+  </div>`
+}
+
+function contarPalpites(jogoId) {
+  return Object.values(STATE.palpites).filter(p=>p[jogoId]).length
+}
+
+// ═══════════════════════════════════════════════════
+//  PÁGINA PALPITES
+// ═══════════════════════════════════════════════════
+
+function renderPalpites() {
+  if (!STATE.currentUser) return
+  const fases = ['Todos',...new Set(STATE.jogos.map(j=>j.fase))]
+  let jogos = STATE.jogos.filter(j=>!j.resultado)
+  if(STATE.filtroFase!=='Todos') jogos = jogos.filter(j=>j.fase===STATE.filtroFase)
+
+  const meusPalpites = STATE.palpites[STATE.currentUser.id] || {}
+  const total = jogos.length
+  const feitos = jogos.filter(j=>meusPalpites[j.id]).length
+
+  document.getElementById('palpitesContent').innerHTML = `
+  <div style="padding:16px 16px 4px">
+    <h2 style="font-size:20px;font-weight:800">Meus Palpites</h2>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+      <div class="progress-bar" style="flex:1">
+        <div class="progress-fill" style="width:${total>0?Math.round(feitos/total*100):0}%"></div>
+      </div>
+      <span style="font-size:13px;color:var(--text2);white-space:nowrap">${feitos}/${total} feitos</span>
+    </div>
+  </div>
+  <div class="filtros">
+    ${fases.map(f=>`<button class="filtro-btn${STATE.filtroFase===f?' active':''}" onclick="setFiltroFase('${f}',true)">${f}</button>`).join('')}
+  </div>
+  ${jogos.length===0?`<div class="empty"><div class="empty-icon">🎉</div><h3>Todos os jogos encerrados!</h3><p>Veja o ranking para conferir sua pontuação</p></div>`:''}
+  <div style="padding:4px 0">
+    ${jogos.map(j=>{
+      const p = meusPalpites[j.id]
+      const t1flag = j.time1.split(' ')[0]
+      const t2flag = j.time2.split(' ')[0]
+      const t1nome = j.time1.replace(/^[^\s]+\s/,'')
+      const t2nome = j.time2.replace(/^[^\s]+\s/,'')
+      return `<div class="jogo-card">
+        <div class="jogo-header">
+          <span>${j.fase} · Jogo ${j.num}</span>
+          <span>${j.data} · ${j.hora}</span>
+          ${p?`<span class="jogo-status status-aprovado">✅ Palpite feito</span>`:`<span class="jogo-status status-bloqueado">📝 Sem palpite</span>`}
+        </div>
+        <div class="jogo-body">
+          <div class="jogo-times">
+            <div class="jogo-time">
+              <div class="jogo-flag">${t1flag}</div>
+              <div class="jogo-nome">${t1nome}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div class="jogo-placar" id="placar-${j.id}">
+                <input class="placar-input" type="number" min="0" max="30" value="${p?p.s1:''}" placeholder="0" id="s1-${j.id}" onchange="autoSalvarPalpite('${j.id}')">
+                <span class="placar-sep">×</span>
+                <input class="placar-input" type="number" min="0" max="30" value="${p?p.s2:''}" placeholder="0" id="s2-${j.id}" onchange="autoSalvarPalpite('${j.id}')">
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="salvarPalpite('${j.id}')">💾 Salvar</button>
+            </div>
+            <div class="jogo-time">
+              <div class="jogo-flag">${t2flag}</div>
+              <div class="jogo-nome">${t2nome}</div>
+            </div>
+          </div>
+        </div>
+      </div>`
+    }).join('')}
+  </div>`
+}
+
+// ═══════════════════════════════════════════════════
+//  PÁGINA ADMIN
+// ═══════════════════════════════════════════════════
+
+function renderAdmin() {
+  if(!STATE.currentUser?.isAdmin) return
+  const pendentes = STATE.usuarios.filter(u=>u.status==='pendente')
+  const aprovados = STATE.usuarios.filter(u=>u.status==='aprovado' && !u.isAdmin)
+  const pote = aprovados.length * CONFIG.inscricao
+
+  document.getElementById('adminContent').innerHTML = `
+  <div style="padding:16px 16px 4px;display:flex;align-items:center;justify-content:space-between">
+    <h2 style="font-size:20px;font-weight:800">🛡️ Painel Admin</h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-sm" style="background:#e3f2fd;color:#1565c0" onclick="exportarParticipantes()">📊 Excel</button>
+      <button class="btn btn-sm" style="background:#e8f7ee;color:#1a5c2e" onclick="exportarRanking()">🏅 Ranking</button>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value">${STATE.usuarios.filter(u=>!u.isAdmin).length}</div><div class="stat-label">Cadastrados</div></div>
+    <div class="stat-card"><div class="stat-value">${aprovados.length}</div><div class="stat-label">Aprovados</div></div>
+    <div class="stat-card"><div class="stat-value">${pendentes.length}</div><div class="stat-label">Pendentes</div></div>
+    <div class="stat-card"><div class="stat-value">R$${pote.toLocaleString('pt-BR')}</div><div class="stat-label">Pote</div></div>
+  </div>
+  ${pendentes.length>0?`
+  <div class="section-label">⏳ Aguardando aprovação</div>
+  <div class="card">
+    ${pendentes.map(u=>`<div class="admin-item">
+      <div class="admin-avatar">${iniciais(u.nome)}</div>
+      <div class="admin-info">
+        <div class="admin-name">${u.nome}</div>
+        <div class="admin-email">${u.email} · ${u.cidade}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">${u.cadastro}</div>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-sm" style="background:#e8f7ee;color:#1a5c2e;padding:6px 14px" onclick="aprovarUsuario('${u.id}')">✓ Aprovar</button>
+        <button class="btn btn-sm btn-danger" onclick="rejeitarUsuario('${u.id}')">✗</button>
+      </div>
+    </div>`).join('')}
+  </div>`:''}
+  <div class="section-label">✅ Participantes aprovados</div>
+  <div class="card">
+    ${aprovados.length===0?`<div style="padding:20px;text-align:center;color:var(--text3);font-size:14px">Nenhum participante aprovado ainda</div>`:''}
+    ${aprovados.map((u,i)=>{
+      const rk = calcRanking()
+      const pos = rk.findIndex(r=>r.id===u.id)+1
+      return `<div class="admin-item">
+        <div class="rank-pos ${i===0?'pos-1':i===1?'pos-2':i===2?'pos-3':'pos-other'}" style="width:28px;height:28px;font-size:13px">${pos||'-'}</div>
+        <div class="admin-avatar">${iniciais(u.nome)}</div>
+        <div class="admin-info">
+          <div class="admin-name">${u.nome}</div>
+          <div class="admin-email">${u.email}</div>
+          <div style="font-size:11px;color:var(--text3)">Pix: ${u.pixKey||'não informado'} · Tel: ${u.telefone||'—'}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:Syne;font-size:18px;font-weight:800;color:var(--green)">${rk.find(r=>r.id===u.id)?.pontos||0}</div>
+          <div style="font-size:11px;color:var(--text3)">pts</div>
+          <button class="btn btn-sm btn-danger" style="margin-top:4px;font-size:11px;padding:4px 10px" onclick="revogarUsuario('${u.id}')">Revogar</button>
+        </div>
+      </div>`
+    }).join('')}
+  </div>
+  <div class="section-label">⚽ Jogos — lançar resultados</div>
+  <div class="card">
+    <div class="card-body" style="padding:12px">
+      <div class="filtros" style="padding:0 0 12px">
+        ${['Todos',...new Set(STATE.jogos.map(j=>j.fase))].map(f=>`<button class="filtro-btn${STATE.filtroFase===f?' active':''}" onclick="setFiltroFase('${f}',false,true)">${f}</button>`).join('')}
+      </div>
+      ${STATE.jogos.filter(j=>STATE.filtroFase==='Todos'||j.fase===STATE.filtroFase).map(j=>{
+        const t1flag = j.time1.split(' ')[0]
+        const t2flag = j.time2.split(' ')[0]
+        return `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:11px;color:var(--text3);width:14px;text-align:right">${j.num}</span>
+          <span style="font-size:18px">${t1flag}</span>
+          <span style="font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${j.time1.replace(/^[^\s]+\s/,'')} × ${j.time2.replace(/^[^\s]+\s/,'')}</span>
+          <span style="font-size:18px">${t2flag}</span>
+          ${j.resultado
+            ?`<span style="font-family:Syne;font-weight:800;color:var(--green);font-size:15px">${j.resultado.s1}×${j.resultado.s2}</span>
+               <button class="btn btn-sm btn-danger" style="padding:5px 10px;font-size:12px" onclick="removerResultado('${j.id}')">✏️</button>`
+            :`<button class="btn btn-sm" style="background:#e3f2fd;color:#1565c0;padding:5px 12px;font-size:12px" onclick="abrirLancarResultado('${j.id}')">+ Resultado</button>`}
+        </div>`
+      }).join('')}
+    </div>
+  </div>`
+}
+
+// ═══════════════════════════════════════════════════
+//  AÇÕES
+// ═══════════════════════════════════════════════════
+
+async function salvarPalpite(jogoId) {
+  if (!STATE.currentUser) return
+  const s1val = document.getElementById('s1-'+jogoId)?.value
+  const s2val = document.getElementById('s2-'+jogoId)?.value
+  if (s1val===''||s2val==='') { showToast('⚠️ Preencha os dois placares'); return }
+  const s1 = parseInt(s1val), s2 = parseInt(s2val)
+  if (isNaN(s1)||isNaN(s2)||s1<0||s2<0||s1>30||s2>30) { showToast('⚠️ Placar inválido'); return }
+  // Salva localmente (cache)
+  if (!STATE.palpites[STATE.currentUser.id]) STATE.palpites[STATE.currentUser.id] = {}
+  STATE.palpites[STATE.currentUser.id][jogoId] = {s1,s2}
+  // Salva no servidor
+  if (APPS_SCRIPT_URL !== 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+    showToast('💾 Salvando...')
+    const r = await apiPost({ acao:'salvarPalpite', userId:STATE.currentUser.id, jogoId, score1:s1, score2:s2 })
+    if (r.ok) showToast('✅ Palpite salvo!')
+    else showToast('❌ Erro ao salvar: ' + (r.erro||''))
+  } else {
+    showToast('✅ Palpite salvo! (demo)')
+  }
+  renderPalpites()
+}
+
+function autoSalvarPalpite(jogoId) {
+  // Só cache local enquanto digita; salvo ao clicar Salvar
+  const s1val = document.getElementById('s1-'+jogoId)?.value
+  const s2val = document.getElementById('s2-'+jogoId)?.value
+  if (s1val===''||s2val==='') return
+  const s1 = parseInt(s1val), s2 = parseInt(s2val)
+  if (isNaN(s1)||isNaN(s2)) return
+  if (!STATE.palpites[STATE.currentUser.id]) STATE.palpites[STATE.currentUser.id] = {}
+  STATE.palpites[STATE.currentUser.id][jogoId] = {s1,s2}
+}
+
+function abrirLancarResultado(jogoId) {
+  const j = STATE.jogos.find(x=>x.id===jogoId)
+  if(!j) return
+  document.getElementById('lancarResultadoContent').innerHTML = `
+    <h3 style="font-size:17px;font-weight:700;margin-bottom:4px">Lançar resultado</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:20px">${j.time1} × ${j.time2}</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:24px">
+      <div style="text-align:center">
+        <div style="font-size:28px;margin-bottom:6px">${j.time1.split(' ')[0]}</div>
+        <input class="form-input" type="number" id="res-s1" min="0" max="30" placeholder="0" style="width:70px;text-align:center;font-size:24px;font-family:Syne;font-weight:800;padding:10px" ${j.resultado?`value="${j.resultado.s1}"`:'value=""'}>
+      </div>
+      <div style="font-family:Syne;font-size:28px;font-weight:800;color:var(--text3)">×</div>
+      <div style="text-align:center">
+        <div style="font-size:28px;margin-bottom:6px">${j.time2.split(' ')[0]}</div>
+        <input class="form-input" type="number" id="res-s2" min="0" max="30" placeholder="0" style="width:70px;text-align:center;font-size:24px;font-family:Syne;font-weight:800;padding:10px" ${j.resultado?`value="${j.resultado.s2}"`:'value=""'}>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="confirmarResultado('${jogoId}')">✅ Confirmar resultado</button>
+  `
+  openModal('lancarResultadoModal')
+}
+
+async function confirmarResultado(jogoId) {
+  const s1 = parseInt(document.getElementById('res-s1').value)
+  const s2 = parseInt(document.getElementById('res-s2').value)
+  if(isNaN(s1)||isNaN(s2)) { showToast('⚠️ Preencha o placar'); return }
+  const j = STATE.jogos.find(x=>x.id===jogoId)
+  if(!j) return
+  j.resultado = {s1,s2}
+  j.status = 'encerrado'
+  closeModal('lancarResultadoModal')
+  showToast(`⚽ Resultado ${s1}×${s2} lançado!`)
+  if (APPS_SCRIPT_URL !== 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+    await apiPost({ acao:'lancarResultado', jogoId, score1:s1, score2:s2, adminEmail:STATE.currentUser.email })
+    const r = await apiGet({ acao:'getRanking' })
+    if (r.ranking) { STATE._ranking = r.ranking; STATE._pote = r.pote }
+  }
+  lancarConfetti()
+  renderAdmin()
+  renderInicio()
+}
+
+async function removerResultado(jogoId) {
+  const j = STATE.jogos.find(x=>x.id===jogoId)
+  if(!j) return
+  j.resultado = null
+  j.status = 'agendado'
+  showToast('✏️ Resultado removido')
+  if (APPS_SCRIPT_URL !== 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+    await apiPost({ acao:'removerResultado', jogoId, adminEmail:STATE.currentUser.email })
+  }
+  renderAdmin()
+}
+
+async function aprovarUsuario(userId) {
+  const u = STATE.usuarios.find(x=>x.id===userId)
+  if(!u) return
+  u.status = 'aprovado'
+  showToast(`✅ ${u.nome} aprovado!`)
+  if (APPS_SCRIPT_URL !== 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+    await apiPost({ acao:'aprovarUsuario', userId, adminEmail:STATE.currentUser.email })
+    const r = await apiGet({ acao:'getRanking' })
+    if (r.todos) STATE.usuarios = r.todos
+    STATE._pote = r.pote || 0
+  }
+  renderAdmin()
+}
+
+async function rejeitarUsuario(userId) {
+  const u = STATE.usuarios.find(x=>x.id===userId)
+  if(!u) return
+  u.status = 'rejeitado'
+  showToast(`❌ ${u.nome} rejeitado`)
+  if (APPS_SCRIPT_URL !== 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+    await apiPost({ acao:'rejeitarUsuario', userId, adminEmail:STATE.currentUser.email })
+    const r = await apiGet({ acao:'getRanking' })
+    if (r.todos) STATE.usuarios = r.todos
+  }
+  renderAdmin()
+}
+
+async function revogarUsuario(userId) {
+  const u = STATE.usuarios.find(x=>x.id===userId)
+  if(!u) return
+  u.status = 'pendente'
+  showToast(`⚠️ Acesso revogado`)
+  if (APPS_SCRIPT_URL !== 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+    await apiPost({ acao:'rejeitarUsuario', userId, adminEmail:STATE.currentUser.email })
+  }
+  renderAdmin()
+}
+
+function verOutrosPalpites(jogoId) {
+  const j = STATE.jogos.find(x=>x.id===jogoId)
+  if(!j) return
+  const rows = STATE.usuarios
+    .filter(u=>u.status==='aprovado'&&!u.isAdmin&&STATE.palpites[u.id]?.[jogoId])
+    .map(u=>{
+      const p = STATE.palpites[u.id][jogoId]
+      const pts = j.resultado ? calcPontos(p, j.resultado) : null
+      return {nome:u.nome, p, pts}
+    })
+    .sort((a,b)=>(b.pts??-1)-(a.pts??-1))
+
+  document.getElementById('outrosPalpitesContent').innerHTML = `
+    <h3 style="font-size:17px;font-weight:700;margin-bottom:4px">Palpites</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:16px">${j.time1} × ${j.time2} · ${j.data}</p>
+    ${j.resultado?`<div style="text-align:center;margin-bottom:16px;padding:12px;background:var(--green3);border-radius:10px">
+      <div style="font-size:13px;color:var(--text2)">Resultado final</div>
+      <div style="font-family:Syne;font-size:28px;font-weight:800;color:var(--green)">${j.resultado.s1} × ${j.resultado.s2}</div>
+    </div>`:''}
+    ${rows.length===0?`<div style="text-align:center;padding:24px;color:var(--text3)">Nenhum palpite ainda</div>`:''}
+    ${rows.map(r=>`<div class="outros-row">
+      <div class="rank-avatar" style="width:32px;height:32px;font-size:12px;background:${avatarCor(r.nome)}">${iniciais(r.nome)}</div>
+      <div class="outros-nome">${r.nome}</div>
+      <div class="outros-placar">${r.p.s1} × ${r.p.s2}</div>
+      ${r.pts!==null?`<span class="pts-badge ${r.pts===5?'pts-5':r.pts===2?'pts-2':'pts-0'}">${r.pts===5?'⭐':r.pts===2?'✅':'❌'} ${r.pts}pts</span>`:''}
+    </div>`).join('')}
+  `
+  openModal('outrosPalpitesModal')
+}
+
+function verPalpitesUsuario(userId) {
+  const u = STATE.usuarios.find(x=>x.id===userId)
+  if(!u) return
+  const rk = calcRanking()
+  const r = rk.find(x=>x.id===userId)
+  const jogosComResultado = STATE.jogos.filter(j=>j.resultado)
+
+  document.getElementById('outrosPalpitesContent').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="rank-avatar" style="width:48px;height:48px;font-size:18px;background:${avatarCor(u.nome)}">${iniciais(u.nome)}</div>
+      <div>
+        <div style="font-weight:700;font-size:16px">${u.nome}</div>
+        <div style="font-size:13px;color:var(--text2)">${u.cidade}</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div style="font-family:Syne;font-size:24px;font-weight:800;color:var(--green)">${r?.pontos||0}</div>
+        <div style="font-size:12px;color:var(--text3)">pontos</div>
+      </div>
+    </div>
+    ${jogosComResultado.length===0?`<div style="text-align:center;padding:24px;color:var(--text3);font-size:14px">Ainda não há jogos encerrados</div>`:''}
+    ${jogosComResultado.map(j=>{
+      const p = STATE.palpites[userId]?.[j.id]
+      const pts = p ? calcPontos(p, j.resultado) : null
+      return `<div class="outros-row">
+        <span style="font-size:18px">${j.time1.split(' ')[0]}</span>
+        <span style="font-size:12px;color:var(--text2);flex:1">${j.time1.replace(/^[^\s]+\s/,'')} × ${j.time2.replace(/^[^\s]+\s/,'')}</span>
+        <span style="font-size:11px;color:var(--text3)">${j.resultado.s1}×${j.resultado.s2}</span>
+        <span class="outros-placar">${p?`${p.s1}×${p.s2}`:'—'}</span>
+        ${pts!==null?`<span class="pts-badge ${pts===5?'pts-5':pts===2?'pts-2':'pts-0'}">${pts}pts</span>`:''}
+      </div>`
+    }).join('')}
+  `
+  openModal('outrosPalpitesModal')
+}
+
+// ═══════════════════════════════════════════════════
+//  LOGIN / CADASTRO
+// ═══════════════════════════════════════════════════
+
+function handleGoogleLogin() {
+  const emails = [
+    'admin@bolao.com',
+    'maria@email.com',
+    'pedro@email.com',
+    'novo@email.com',
+    'pendente@email.com'
+  ]
+  const names = ['Admin (João)','Maria Silva','Pedro Santos','Novo usuário','Usuário pendente']
+  const modal = document.createElement('div')
+  modal.className = 'modal-overlay open'
+  modal.innerHTML = `<div class="modal" onclick="event.stopPropagation()" style="max-width:400px">
+    <div class="modal-handle"></div>
+    <h3 style="font-size:17px;font-weight:700;margin-bottom:4px">Simular login</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:16px">Escolha um perfil para demonstração:</p>
+    ${emails.map((e,i)=>`<button onclick="loginComo('${e}');this.closest('.modal-overlay').remove()" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;margin-bottom:8px;cursor:pointer;text-align:left;font-family:Inter">
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0">${names[i].charAt(0)}</div>
+      <div><div style="font-weight:600;font-size:14px;color:var(--text)">${names[i]}</div><div style="font-size:12px;color:var(--text3)">${e}</div></div>
+    </button>`).join('')}
+  </div>`
+  document.body.appendChild(modal)
+  modal.addEventListener('click', ()=>modal.remove())
+}
+
+async function loginComo(email) {
+  showToast('🔄 Verificando...')
+  if (APPS_SCRIPT_URL !== 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+    try {
+      const r = await apiGet({ acao:'getUsuario', email })
+      if (r.ok && r.usuario) {
+        STATE.currentUser = { ...r.usuario, isAdmin: r.usuario.isAdmin === 'true' || r.usuario.isAdmin === true }
+        await carregarPalpites()
+        iniciarApp()
+        return
+      }
+    } catch(e) {}
+  } else {
+    // modo demo
+    const existente = STATE.usuarios.find(u=>u.email===email)
+    if (existente) {
+      STATE.currentUser = existente
+      iniciarApp()
+      return
+    }
+  }
+  STATE.currentUser = {id:'tmp_'+Date.now(), email, nome:'', status:'novo'}
+  document.getElementById('loginPage').style.display = 'none'
+  document.getElementById('app').style.display = 'block'
+  showPage('cadastro')
+  renderCadastro(email)
+}
+
+function iniciarApp() {
+  document.getElementById('loginPage').style.display = 'none'
+  document.getElementById('app').style.display = 'block'
+  document.getElementById('userName').textContent = STATE.currentUser.nome?.split(' ')[0] || 'Você'
+  document.getElementById('userAvatar').textContent = iniciais(STATE.currentUser.nome||'U')
+
+  if (STATE.currentUser.isAdmin) {
+    document.getElementById('nav-admin').style.display = 'flex'
+  }
+
+  if (STATE.currentUser.status === 'pendente') {
+    renderPendente()
+    document.querySelectorAll('.nav').forEach(n=>n.style.display='none')
+    document.getElementById('pagePendente').classList.add('active')
+    return
+  }
+
+  if (STATE.currentUser.status === 'novo' || !STATE.currentUser.status) {
+    renderCadastro(STATE.currentUser.email)
+    document.querySelectorAll('.nav').forEach(n=>n.style.display='none')
+    document.getElementById('pageCadastro').classList.add('active')
+    return
+  }
+
+  showPage('inicio')
+}
+
+function renderCadastro(email) {
+  document.getElementById('cadastroContent').innerHTML = `
+  <div style="padding:24px 20px">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:48px;margin-bottom:12px">👤</div>
+      <h2 style="font-size:22px;font-weight:800">Complete seu cadastro</h2>
+      <p style="font-size:14px;color:var(--text2);margin-top:6px">Para participar do bolão, preencha seus dados</p>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nome completo *</label>
+      <input class="form-input" id="cad-nome" type="text" placeholder="Seu nome completo">
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-mail</label>
+      <input class="form-input" id="cad-email" type="email" value="${email}" disabled>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Cidade *</label>
+      <input class="form-input" id="cad-cidade" type="text" placeholder="Sua cidade">
+    </div>
+    <div class="form-group">
+      <label class="form-label">WhatsApp (opcional)</label>
+      <input class="form-input" id="cad-tel" type="tel" placeholder="(11) 99999-0000">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Chave Pix (para receber prêmio) *</label>
+      <input class="form-input" id="cad-pix" type="text" placeholder="CPF, e-mail ou telefone">
+    </div>
+    <button class="btn btn-primary btn-block" style="margin-top:8px" onclick="confirmarCadastro()">Continuar →</button>
+  </div>`
+  document.getElementById('pageCadastro').classList.add('active')
+}
+
+async function confirmarCadastro() {
+  const nome = document.getElementById('cad-nome').value.trim()
+  const cidade = document.getElementById('cad-cidade').value.trim()
+  const pix = document.getElementById('cad-pix').value.trim()
+  if(!nome) { showToast('⚠️ Informe seu nome'); return }
+  if(!cidade) { showToast('⚠️ Informe sua cidade'); return }
+  if(!pix) { showToast('⚠️ Informe sua chave Pix'); return }
+
+  const user = {
+    id: 'u_'+Date.now(),
+    nome, cidade, pixKey: pix,
+    email: STATE.currentUser.email,
+    telefone: document.getElementById('cad-tel').value.trim(),
+    status: 'pendente',
+    isAdmin: false,
+    cadastro: new Date().toLocaleDateString('pt-BR')
+  }
+
+  if (APPS_SCRIPT_URL !== 'COLE_AQUI_A_URL_DO_APPS_SCRIPT') {
+    showToast('💾 Cadastrando...')
+    const r = await apiPost({ acao:'cadastrarUsuario', nome, cidade, pixKey:pix,
+      email:STATE.currentUser.email,
+      telefone: document.getElementById('cad-tel').value.trim() })
+    if (r.ok) { user.id = r.id }
+    else if (r.erro) { showToast('⚠️ '+r.erro); return }
+  }
+  STATE.usuarios.push(user)
+  STATE.currentUser = user
+  renderPagamento()
+}
+
+function renderPagamento() {
+  document.getElementById('pageCadastro').classList.remove('active')
+  document.getElementById('pagePagamento').classList.add('active')
+  document.getElementById('pagamentoContent').innerHTML = `
+  <div style="padding:24px 20px">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:48px;margin-bottom:12px">💳</div>
+      <h2 style="font-size:22px;font-weight:800">Pagamento da inscrição</h2>
+      <p style="font-size:14px;color:var(--text2);margin-top:6px">Valor: <strong>R$ ${CONFIG.inscricao},00</strong></p>
+    </div>
+    <div class="pix-box">
+      <div class="pix-qr">
+        <div class="qr-fake">
+          ${Array.from({length:49},(_,i)=>`<div class="qr-cell" style="background:${Math.random()>.5?'#1a2e1a':'#fff'}"></div>`).join('')}
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:8px">Chave Pix:</div>
+      <div style="font-family:monospace;font-size:16px;font-weight:700;color:var(--text);background:#fff;padding:10px 16px;border-radius:8px;display:inline-block;margin-bottom:12px">${CONFIG.pixChave}</div>
+      <div style="font-size:13px;color:var(--text2)">Nome: <strong>${CONFIG.pixNome}</strong></div>
+      <div style="font-size:13px;color:var(--text2)">Valor: <strong>R$ ${CONFIG.inscricao},00</strong></div>
+    </div>
+    <div style="background:#fff8e1;border-radius:10px;padding:14px;margin-bottom:20px;font-size:13px;color:#5a3800">
+      ⚠️ Após realizar o Pix, clique no botão abaixo. O administrador irá confirmar seu pagamento e liberar o acesso.
+    </div>
+    <button class="btn btn-gold btn-block" onclick="confirmarPagamento()">✅ Já realizei o pagamento</button>
+  </div>`
+}
+
+function confirmarPagamento() {
+  renderPendente()
+}
+
+function renderPendente() {
+  document.getElementById('pagePagamento').classList.remove('active')
+  document.getElementById('pagePendente').classList.add('active')
+  document.getElementById('pendenteContent').innerHTML = `
+  <div style="padding:40px 24px;text-align:center">
+    <div style="font-size:64px;margin-bottom:16px">⏳</div>
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:8px">Aguardando aprovação</h2>
+    <p style="font-size:14px;color:var(--text2);line-height:1.6;max-width:300px;margin:0 auto 24px">
+      Seu pagamento está sendo verificado pelo administrador. Em breve você receberá acesso ao bolão!
+    </p>
+    <div style="background:var(--green3);border-radius:14px;padding:20px;max-width:300px;margin:0 auto 24px">
+      <div class="badge badge-pendente" style="margin-bottom:12px;font-size:14px">🟡 Pendente</div>
+      <div style="font-size:14px;font-weight:600">${STATE.currentUser?.nome||''}</div>
+      <div style="font-size:13px;color:var(--text2)">${STATE.currentUser?.email||''}</div>
+    </div>
+    <p style="font-size:12px;color:var(--text3)">Cadastro em: ${STATE.currentUser?.cadastro||new Date().toLocaleDateString('pt-BR')}</p>
+    <button class="btn btn-outline" style="margin-top:20px" onclick="location.reload()">🔄 Atualizar status</button>
+  </div>`
+}
+
+// ═══════════════════════════════════════════════════
+//  EXPORTAR
+// ═══════════════════════════════════════════════════
+
+function exportarParticipantes() {
+  const rows = [['Nome','Email','Cidade','Tel','Chave Pix','Status','Cadastro']]
+  STATE.usuarios.filter(u=>!u.isAdmin).forEach(u=>{
+    rows.push([u.nome,u.email,u.cidade,u.telefone||'',u.pixKey||'',u.status,u.cadastro])
+  })
+  downloadCSV(rows, 'participantes-bolao-2026.csv')
+  showToast('📊 Exportado!')
+}
+
+function exportarRanking() {
+  const rk = calcRanking()
+  const rows = [['Posição','Nome','Email','Cidade','Pontos','Acertos']]
+  rk.forEach((u,i)=>rows.push([i+1,u.nome,u.email,u.cidade,u.pontos,u.acertos]))
+  downloadCSV(rows, 'ranking-bolao-2026.csv')
+  showToast('🏅 Ranking exportado!')
+}
+
+function downloadCSV(rows, filename) {
+  const bom = '\uFEFF'
+  const csv = bom + rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'})
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = filename
+  a.click()
+}
+
+// ═══════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════
+
+function showUserMenu() {
+  const u = STATE.currentUser
+  if(!u) return
+  document.getElementById('userModalContent').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <div class="rank-avatar" style="width:52px;height:52px;font-size:18px;background:${avatarCor(u.nome||'U')}">${iniciais(u.nome||'U')}</div>
+      <div>
+        <div style="font-weight:700;font-size:16px">${u.nome}</div>
+        <div style="font-size:13px;color:var(--text2)">${u.email}</div>
+        <div style="margin-top:4px"><span class="badge ${u.status==='aprovado'?'badge-aprovado':u.status==='pendente'?'badge-pendente':'badge-rejeitado'}">${u.status==='aprovado'?'✅ Aprovado':u.status==='pendente'?'⏳ Pendente':'❌ Rejeitado'}</span></div>
+      </div>
+    </div>
+    ${u.status==='aprovado'&&!u.isAdmin?`<div style="background:var(--surface2);border-radius:10px;padding:12px;margin-bottom:16px;font-size:13px">
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Pontuação</span><strong>${calcRanking().find(r=>r.id===u.id)?.pontos||0} pts</strong></div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px"><span style="color:var(--text2)">Posição</span><strong>${(calcRanking().findIndex(r=>r.id===u.id)+1)||'—'}°</strong></div>
+    </div>`:''}
+    <button class="btn btn-outline btn-block" onclick="fazerLogout()">Sair</button>
+  `
+  openModal('userModal')
+}
+
+function fazerLogout() {
+  STATE.currentUser = null
+  closeModal('userModal')
+  document.getElementById('app').style.display = 'none'
+  document.getElementById('loginPage').style.display = 'flex'
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open') }
+function closeModal(id) { document.getElementById(id).classList.remove('open') }
+
+let toastTimer
+function showToast(msg) {
+  const t = document.getElementById('toast')
+  t.textContent = msg
+  t.classList.add('show')
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2500)
+}
+
+function lancarConfetti() {
+  const colors = ['#ffd700','#ff6b6b','#4ecdc4','#45b7d1','#22a352','#f5c518','#ff9f43']
+  const c = document.getElementById('confettiContainer')
+  for(let i=0;i<80;i++) {
+    const p = document.createElement('div')
+    p.className = 'confetti-piece'
+    p.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>0.5?'50%':'2px'};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s`
+    c.appendChild(p)
+    setTimeout(()=>p.remove(), 4000)
+  }
+}
+
+function setFiltroFase(fase, isPalpites=false, isAdmin=false) {
+  STATE.filtroFase = fase
+  if(isPalpites) renderPalpites()
+  else if(isAdmin) renderAdmin()
+  else renderJogos()
+}
+
+function setFiltroStatus(status) {
+  STATE.filtroStatus = status
+  renderJogos()
+}
+
+const CORES = ['#1a7a3c','#1565c0','#c0392b','#8e44ad','#d35400','#16a085','#2c3e50']
+function avatarCor(nome) { let h=0; for(let c of (nome||'')) h+=c.charCodeAt(0); return CORES[h%CORES.length] }
+function iniciais(nome) { return (nome||'?').split(' ').filter(Boolean).slice(0,2).map(n=>n[0].toUpperCase()).join('') }
+
+// ═══════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════
+
+(async () => {
+  await carregar()
+})()
+</script>
+</body>
+</html>
